@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Week 1 Portfolio Stylesheet
+   Portfolio Stylesheet (Mobile-First)
    ========================================================================== */
 
 :root {
@@ -9,6 +9,7 @@
   --color-muted: #475569;
   --color-accent: #2563eb;
   --color-accent-hover: #1d4ed8;
+  --color-accent-soft: #eff6ff;
   --color-border: #e2e8f0;
   --color-shadow: rgba(15, 23, 42, 0.08);
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -32,7 +33,14 @@ body {
   line-height: 1.6;
 }
 
-/* Header & Flexbox Navigation */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Header & Mobile-First Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -44,12 +52,12 @@ body {
 .navbar {
   max-width: 960px;
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding: 0.875rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .brand {
@@ -60,16 +68,59 @@ body {
   letter-spacing: -0.02em;
 }
 
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar.open .menu-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar.open .menu-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar.open .menu-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.25rem;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.navbar.open .nav-links {
+  display: flex;
 }
 
 .nav-links a {
+  display: block;
+  padding: 0.5rem 0;
   color: var(--color-muted);
   text-decoration: none;
   font-weight: 500;
@@ -85,19 +136,13 @@ body {
 .container {
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 4rem;
+  padding: 1rem 1rem 3rem;
 }
 
 .section {
-  padding: 4rem 0;
+  padding: 2.75rem 0;
   border-bottom: 1px solid var(--color-border);
-  scroll-margin-top: 5rem;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  scroll-margin-top: 4.5rem;
 }
 
 .section:last-of-type {
@@ -105,12 +150,12 @@ a:focus-visible {
 }
 
 .section-heading {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-heading h2 {
   margin: 0 0 0.5rem;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1.25;
 }
 
@@ -122,14 +167,14 @@ a:focus-visible {
 /* About Section */
 .about-section {
   display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
 .profile-photo {
-  width: 180px;
-  height: 180px;
+  width: 136px;
+  height: 136px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
@@ -139,7 +184,7 @@ a:focus-visible {
 }
 
 .about-content {
-  flex: 1 1 300px;
+  width: 100%;
 }
 
 .eyebrow {
@@ -153,7 +198,7 @@ a:focus-visible {
 
 .about-content h1 {
   margin: 0 0 0.75rem;
-  font-size: 2.25rem;
+  font-size: 1.85rem;
   line-height: 1.2;
 }
 
@@ -177,15 +222,47 @@ a:focus-visible {
   text-decoration: underline;
 }
 
-/* Projects Section — Flexbox Card Row + Hover Lift */
+/* Project Filters */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-btn.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+/* Projects Section — Mobile Stack -> Desktop Flex Row */
 .projects-row {
   display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .project-card {
-  flex: 1 1 260px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -195,6 +272,7 @@ a:focus-visible {
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 12px var(--color-shadow);
+  overflow-wrap: break-word;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -214,6 +292,24 @@ a:focus-visible {
   font-size: 0.95rem;
 }
 
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
 .card-link {
   align-self: flex-start;
   color: var(--color-accent);
@@ -229,11 +325,16 @@ a:focus-visible {
   text-decoration: underline;
 }
 
+.empty-state {
+  margin: 0;
+  color: var(--color-muted);
+}
+
 /* Contact Section */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.875rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -262,7 +363,7 @@ a:focus-visible {
 .site-footer {
   border-top: 1px solid var(--color-border);
   background-color: var(--color-surface);
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   color: var(--color-muted);
   font-size: 0.9rem;
@@ -270,4 +371,80 @@ a:focus-visible {
 
 .site-footer p {
   margin: 0;
+}
+
+/* ==========================================================================
+   Desktop & Tablet Breakpoint (>= 768px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 1.75rem;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .nav-links a {
+    padding: 0;
+  }
+
+  .container {
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+    scroll-margin-top: 5rem;
+  }
+
+  .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.75rem;
+  }
+
+  .about-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .profile-photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  .about-content {
+    flex: 1 1 0;
+  }
+
+  .about-content h1 {
+    font-size: 2.25rem;
+  }
+
+  .projects-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    flex: 1 1 260px;
+    max-width: 420px;
+  }
 }

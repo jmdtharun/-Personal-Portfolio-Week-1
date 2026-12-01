@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal portfolio of Tharun, showcasing projects, bio, and contact details built with semantic HTML and CSS." />
+  <meta name="description" content="Personal portfolio of Tharun, built with semantic HTML, mobile-first CSS, and vanilla JavaScript." />
   <title>Tharun | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='34' font-weight='700'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
@@ -12,7 +12,18 @@
   <header class="site-header">
     <nav class="navbar" aria-label="Primary navigation">
       <a class="brand" href="#about">Tharun</a>
-      <ul class="nav-links">
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav-links"
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <ul id="primary-nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -34,8 +45,8 @@
         <h1>Hi, I'm Tharun</h1>
         <p class="bio">
           I'm an aspiring full-stack developer focused on building clean, accessible web experiences
-          and practical automation tools. This portfolio is my Week 1 foundation—crafted with
-          semantic HTML, CSS variables, and Flexbox—that I'll continue expanding week by week.
+          and practical automation tools. This portfolio grows week by week—built with semantic
+          HTML, mobile-first CSS, and vanilla JavaScript.
         </p>
         <a href="#projects" class="cta-link">See my projects &rarr;</a>
       </div>
@@ -47,31 +58,14 @@
         <p class="section-subtitle">Selected builds and experiments I'm working on.</p>
       </div>
 
-      <div class="projects-row">
-        <article class="project-card">
-          <div class="card-body">
-            <h3>Personal Portfolio Page</h3>
-            <p>A responsive single-page portfolio built with semantic HTML5, CSS variables, and Flexbox.</p>
-          </div>
-          <a href="#" class="card-link">View Project &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div class="card-body">
-            <h3>Jarvis CLI Assistant</h3>
-            <p>A local Python assistant for automating everyday workflows with custom tools and prompts.</p>
-          </div>
-          <a href="#" class="card-link">View Project &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div class="card-body">
-            <h3>Daily Habit Tracker</h3>
-            <p>A minimalist checklist interface designed to practice clean spacing and box-model layout.</p>
-          </div>
-          <a href="#" class="card-link">View Project &rarr;</a>
-        </article>
+      <div class="filter-bar" role="group" aria-label="Filter projects by tag">
+        <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="HTML/CSS" aria-pressed="false">HTML/CSS</button>
+        <button type="button" class="filter-btn" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
+        <button type="button" class="filter-btn" data-filter="Python" aria-pressed="false">Python</button>
       </div>
+
+      <div id="projects-container" class="projects-row"></div>
     </section>
 
     <section id="contact" class="section contact-section">
@@ -97,7 +91,9 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Tharun. Built with semantic HTML &amp; CSS.</p>
+    <p>&copy; 2026 Tharun. Built with semantic HTML, CSS &amp; JavaScript.</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

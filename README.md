@@ -1,13 +1,19 @@
-# Personal Portfolio — Week 1
+# Personal Portfolio
 
-A clean, single-page developer portfolio built strictly with semantic HTML5 and CSS3 as the Week 1 foundation project.
+A responsive, single-page developer portfolio built incrementally with semantic HTML5, mobile-first CSS3, and vanilla JavaScript.
 
 ## Features
 
-- **Semantic HTML5 Structure**: Uses `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>`.
-- **CSS Variables (`:root`)**: Centralized color palette and font stack for consistent styling.
-- **Flexbox Layouts**: Responsive navigation bar, About hero layout, and a flex row of project cards with `gap`, border radius, and soft shadows.
-- **Smooth Scrolling & Hover Polish**: Includes `html { scroll-behavior: smooth; }` for anchor navigation (`#about`, `#projects`, `#contact`) and a subtle `translateY(-4px)` card lift on hover.
+### Week 1 — HTML & CSS Foundation
+- **Semantic HTML5**: Uses `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>`.
+- **CSS Variables (`:root`)**: Centralized color palette and font stack reused across components.
+- **Smooth Scrolling & Hover Polish**: `html { scroll-behavior: smooth; }` for anchor navigation (`#about`, `#projects`, `#contact`) and subtle card lift on hover.
+
+### Week 2 — Responsive Design & JavaScript Interactivity
+- **Mobile-First Media Queries**: Single-column mobile layout (`375px` safe, zero horizontal overflow) scaling up to a horizontal Flexbox layout at `768px+`.
+- **Hamburger Menu**: Mobile-only toggle button that adds/removes `.open` on the `<nav>` element and auto-closes when a navigation link is clicked.
+- **Dynamic Project Cards**: Project cards are generated from a JavaScript `projects` array (`title`, `description`, `tags`, `link`) via `renderProjects()`.
+- **Tag Filtering**: Interactive filter buttons (`All`, `HTML/CSS`, `JavaScript`, `Python`) with active button highlighting.
 
 ## Project Structure
 
@@ -16,16 +22,17 @@ A clean, single-page developer portfolio built strictly with semantic HTML5 and 
 ├── images/
 │   └── profile.jpg
 ├── index.html
+├── script.js
 ├── style.css
 └── README.md
 ```
 
 ## Viewing Locally
 
-Open `index.html` directly in any web browser, or serve the folder with a local static server:
+Start a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open `http://localhost:8000` (or `http://127.0.0.1:8000`) in your browser.
